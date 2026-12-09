@@ -1,0 +1,54 @@
+fecha_descarga,fuente,url,archivo,bytes,estado
+2026-12-09T13:53:21,ICEN,http://met.igp.gob.pe/datos/ICEN.txt,data/raw/clima/icen.txt,15870,ok
+2026-12-09T13:53:24,ONI,https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt,data/raw/clima/oni.txt,23075,ok
+2026-12-09T13:53:26,BCRPData,https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01271PM/json/2010-1/2026-12,data/raw/bcrp/PN01271PM_ipc_lima_var_mensual.json,11394,ok
+2026-12-09T13:53:27,BCRPData,https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN38705PM/json/2010-1/2026-12,data/raw/bcrp/PN38705PM_ipc_lima_indice_dic2021.json,10818,ok
+2026-12-09T13:53:28,BCRPData,https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01313PM/json/2010-1/2026-12,data/raw/bcrp/PN01313PM_ipc_alimentos_bebidas_lima_var_mensual.json,11421,ok
+2026-12-09T13:53:30,BCRPData,https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN38063GM/json/2010-1/2026-12,data/raw/bcrp/PN38063GM_desempleo_lima_promedio_movil_3m.json,11139,ok
+2026-12-09T13:53:36,PISCOp (Figshare),https://ndownloader.figshare.com/files/71458099,data/raw/piscop/readme.txt,528,ok
+2026-12-09T13:53:53,PISCOp (Figshare),https://ndownloader.figshare.com/files/71457586,data/raw/piscop/PISCOp_m.nc,56554454,ok
+2026-12-09T13:54:00,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/12-informe-tecnico-n12_precios-nov2017.pdf,data/raw/inei_precios/inei_precios_2017-11.pdf,1827027,ok
+2026-12-09T13:54:13,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/11-informe-tecnico-n11_precios-oct2017.pdf,data/raw/inei_precios/inei_precios_2017-10.pdf,1884660,ok
+2026-12-09T13:54:24,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/10-informe-tecnico-n10_precios-set2017.pdf,data/raw/inei_precios/inei_precios_2017-09.pdf,1923912,ok
+2026-12-09T13:54:40,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/09-informe-tecnico-n09_precios-ago2017.pdf,data/raw/inei_precios/inei_precios_2017-08.pdf,1731680,ok
+2026-12-09T13:54:54,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/08-informe-tecnico-n08_precios-jul2017.pdf,data/raw/inei_precios/inei_precios_2017-07.pdf,1916167,ok
+2026-12-09T13:55:05,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/07-informe-tecnico-n07_precios-jun2017.pdf,data/raw/inei_precios/inei_precios_2017-06.pdf,839649,ok
+2026-12-09T13:55:19,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/06-informe-tecnico-n06_precios-may2017.pdf,data/raw/inei_precios/inei_precios_2017-05.pdf,856647,ok
+2026-12-09T13:55:31,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/05-informe-tecnico-n05_precios-abr2017.pdf,data/raw/inei_precios/inei_precios_2017-04.pdf,915074,ok
+2026-12-09T13:55:44,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/04-informe-tecnico-n04_precios-mar2017.pdf,data/raw/inei_precios/inei_precios_2017-03.pdf,804899,ok
+2026-12-09T13:55:54,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/informe-tecnico-03-precios.pdf,data/raw/inei_precios/inei_precios_2017-02.pdf,1519421,ok
+2026-12-09T13:56:10,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/02-informe-tecnico-n02_precios-ene2017.pdf,data/raw/inei_precios/inei_precios_2017-01.pdf,954740,ok
+2026-12-09T13:56:23,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/01-informe-tecnico-n01_precios-dic2016.pdf,data/raw/inei_precios/inei_precios_2016-12.pdf,1422918,ok
+2026-12-09T13:56:45,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/boletin-de-precios.pdf,data/raw/inei_precios/inei_precios_2026-11.pdf,1079126,ok
+2026-12-09T13:57:04,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/informe-de-precios-2026.pdf,data/raw/inei_precios/inei_precios_2026-10.pdf,1078140,ok
+2026-12-09T13:57:20,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/boletin-precios-set2026.pdf,data/raw/inei_precios/inei_precios_2026-09.pdf,1069906,ok
+2026-12-09T13:57:38,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/boletin-precios-agosto2026_1.pdf,data/raw/inei_precios/inei_precios_2026-08.pdf,1118799,ok
+2026-12-09T13:57:55,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/informe-de-precios-jul2026.pdf,data/raw/inei_precios/inei_precios_2026-07.pdf,1020294,ok
+2026-12-09T13:58:10,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/indicadores-de-precios-de-la-economia-junio-2026.pdf,data/raw/inei_precios/inei_precios_2026-06.pdf,1085788,ok
+2026-12-09T13:58:17,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/boletin-precios-may2026.pdf,data/raw/inei_precios/inei_precios_2026-05.pdf,842129,ok
+2026-12-09T13:58:37,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/boletin-de-precios-de-la-economia-abril-2026.pdf,data/raw/inei_precios/inei_precios_2026-04.pdf,837026,ok
+2026-12-09T13:58:49,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/boletin-precios-mar2026.pdf,data/raw/inei_precios/inei_precios_2026-03.pdf,966432,ok
+2026-12-09T13:58:59,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/precios-de-la-economia-febrero-2026_1.pdf,data/raw/inei_precios/inei_precios_2026-02.pdf,895072,ok
+2026-12-09T13:59:06,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/informe-de-precios-enero-2026.pdf,data/raw/inei_precios/inei_precios_2026-01.pdf,1088566,ok
+2026-12-09T13:59:12,INEI informe de precios,https://www.inei.gob.pe/media/MenuRecursivo/boletines/informe-tecnico_precios-al-consumidor_dic2025.pdf,data/raw/inei_precios/inei_precios_2025-12.pdf,1003738,ok
+2026-12-09T13:59:21,INEI mercado laboral,https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1972/libro.pdf,data/raw/inei_empleo/inei_mercado_laboral_departamental_2022-2023.pdf,14919001,ok
+2026-12-09T13:59:25,INEI pobreza,https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf?v=1777993734,data/raw/inei_pobreza/inei_pobreza_monetaria_2016-2025.pdf,7092003,ok
+2026-12-09T13:59:48,INDECI via Congreso,https://www3.congreso.gob.pe/Docs/comisiones2025/vivienda/files/indeci/indeci-17-03-2026_vf_2.pdf,data/raw/indeci/indeci_vivienda_2026-03-17.pdf,8467673,ok
+2026-12-09T14:00:25,MTPE ENAHO,https://cdn.www.gob.pe/uploads/document/file/4949264/1_Principales_%C3%A1mbito_indicadores%202004-2022.xls?v=1691441867,data/raw/mtpe/1_Principales_ambito_indicadores_2004-2022.xls,55808,ok
+2026-12-09T14:00:26,MTPE ENAHO,https://cdn.www.gob.pe/uploads/document/file/4949265/2_Distrib_%C3%A1mbito_nivel_de_empleo%202004-2022.xls?v=1691441867,data/raw/mtpe/2_Distrib_ambito_nivel_de_empleo_2004-2022.xls,40960,ok
+2026-12-09T14:00:26,MTPE ENAHO,https://cdn.www.gob.pe/uploads/document/file/4950237/3_Distrib_%C3%A1mbito_estructura_mercado%202004-2022.xls?v=1691446532,data/raw/mtpe/3_Distrib_ambito_estructura_mercado_2004-2022.xls,53760,ok
+2026-12-09T14:00:27,MTPE ENAHO,https://cdn.www.gob.pe/uploads/document/file/4950238/4_Distrib_%C3%A1mbito_grupo_ocupacional%202004-2022.xls?v=1691446532,data/raw/mtpe/4_Distrib_ambito_grupo_ocupacional_2004-2022.xls,54784,ok
+2026-12-09T14:00:28,MTPE ENAHO,https://cdn.www.gob.pe/uploads/document/file/4950239/5_Distrib_%C3%A1mbito_categ_ocupacional%202004-2022.xls?v=1691446532,data/raw/mtpe/5_Distrib_ambito_categ_ocupacional_2004-2022.xls,53248,ok
+2026-12-09T14:00:28,MTPE ENAHO,https://cdn.www.gob.pe/uploads/document/file/4950240/6_Distrib_%C3%A1mbito_rama_activ%202004-2022.xls?v=1691446532,data/raw/mtpe/6_Distrib_ambito_rama_activ_2004-2022.xls,54784,ok
+2026-12-09T14:00:29,MTPE ENAHO,https://cdn.www.gob.pe/uploads/document/file/4950241/7_Distrib_%C3%A1mbito_edad%202004-2022.xls?v=1691446532,data/raw/mtpe/7_Distrib_ambito_edad_2004-2022.xls,47616,ok
+2026-12-09T14:00:30,MTPE ENAHO,https://cdn.www.gob.pe/uploads/document/file/4950242/8_Distrib_%C3%A1mbito_nivel_educativo%202004-2022.xls?v=1691446532,data/raw/mtpe/8_Distrib_ambito_nivel_educativo_2004-2022.xls,47616,ok
+2026-12-09T14:00:31,MTPE ENAHO,https://cdn.www.gob.pe/uploads/document/file/4950243/9_Distrib_%C3%A1mbito_horas%202004-2022.xls?v=1691446532,data/raw/mtpe/9_Distrib_ambito_horas_2004-2022.xls,49664,ok
+2026-12-09T14:00:33,MTPE ENAHO,https://cdn.www.gob.pe/uploads/document/file/4950244/10_Distrib_%C3%A1mbito_ingresos%202004-2022.xls?v=1691446532,data/raw/mtpe/10_Distrib_ambito_ingresos_2004-2022.xls,44032,ok
+2026-12-09T14:00:34,MTPE ENAHO,https://cdn.www.gob.pe/uploads/document/file/4950245/11_Ingreso_%C3%A1mbito_nivel_de_empleo%202004-2022.xls?v=1691446532,data/raw/mtpe/11_Ingreso_ambito_nivel_de_empleo_2004-2022.xls,51200,ok
+2026-12-09T14:00:35,MTPE ENAHO,https://cdn.www.gob.pe/uploads/document/file/4950246/12_Ingreso_%C3%A1mbito_estructura%202004-2022.xls?v=1691446532,data/raw/mtpe/12_Ingreso_ambito_estructura_2004-2022.xls,54784,ok
+2026-12-09T14:00:35,MTPE ENAHO,https://cdn.www.gob.pe/uploads/document/file/4950247/13_Ingreso_%C3%A1mbito_grupo_ocup%202004-2022.xls?v=1691446532,data/raw/mtpe/13_Ingreso_ambito_grupo_ocup_2004-2022.xls,57344,ok
+2026-12-09T14:00:36,MTPE ENAHO,https://cdn.www.gob.pe/uploads/document/file/4950248/14_Ingreso_%C3%A1mbito_categ_ocup%202004-2022.xls?v=1691446532,data/raw/mtpe/14_Ingreso_ambito_categ_ocup_2004-2022.xls,53248,ok
+2026-12-09T14:00:37,MTPE ENAHO,https://cdn.www.gob.pe/uploads/document/file/4950249/15_Ingreso_%C3%A1mbito_rama_activ%202004-2022.xls?v=1691446532,data/raw/mtpe/15_Ingreso_ambito_rama_activ_2004-2022.xls,54272,ok
+2026-12-09T14:00:38,MTPE ENAHO,https://cdn.www.gob.pe/uploads/document/file/4950250/16_Ingreso_%C3%A1mbito_edad%202004-2022.xls?v=1691446532,data/raw/mtpe/16_Ingreso_ambito_edad_2004-2022.xls,49664,ok
+2026-12-09T14:00:38,MTPE ENAHO,https://cdn.www.gob.pe/uploads/document/file/4950251/17_Ingreso_%C3%A1mbito_nivel_educativo%202004-2022.xls?v=1691446532,data/raw/mtpe/17_Ingreso_ambito_nivel_educativo_2004-2022.xls,49152,ok
+2026-12-09T14:00:39,MTPE ENAHO,https://cdn.www.gob.pe/uploads/document/file/4950252/18_Ingreso_%C3%A1mbito_horas%202004-2022.xls?v=1691446532,data/raw/mtpe/18_Ingreso_ambito_horas_2004-2022.xls,51712,ok
