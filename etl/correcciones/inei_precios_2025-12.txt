@@ -1,0 +1,32 @@
+Variación Porcentual del Índice de Precios al Consumidor Nacional y de Principales Ciudades
+Diciembre 2025
+                                                                 Variación Porcentual
+                          Ciudad
+                                                          Diciembre 2025       Ene. - Dic.25
+             Nacional                                            0,21                 1,30
+              Abancay                                            -0,03                0,66
+              Arequipa                                           -0,02                1,12
+              Ayacucho                                            0,18                1,88
+              Cajamarca                                          -0,04               -0,41
+              Cerro de Pasco                                      0,46               -0,06
+              Chachapoyas                                         0,46                0,21
+              Chiclayo                                           -0,12                0,80
+              Chimbote                                            0,69                0,61
+              Cusco                                               0,33                1,20
+              Huancavelica                                        0,09               -0,56
+              Huancayo                                            0,14                1,32
+              Huánuco                                             0,25                0,16
+              Huaraz                                              0,13               -0,03
+              Ica                                                 0,48                1,84
+              Iquitos                                             0,68                1,27
+              Lima Metropolitana                                  0,24                1,51
+              Moquegua                                            0,06                0,88
+              Moyobamba                                           0,19               -0,66
+              Piura                                               0,10                2,00
+              Pucallpa                                            0,42                0,83
+              Puerto Maldonado                                    0,06                1,11
+              Puno                                               -0,08                0,62
+              Tacna                                               0,04                0,88
+              Tarapoto                                           -0,02                0,20
+              Trujillo                                            0,17                0,55
+              Tumbes                                             -0,26                0,35
