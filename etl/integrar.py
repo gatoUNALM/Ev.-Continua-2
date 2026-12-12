@@ -16,6 +16,7 @@ def main():
     pobreza = pd.read_csv(PROCESADO / "pobreza_departamento_anual.csv")
     ipc = pd.read_csv(PROCESADO / "ipc_ciudades.csv", parse_dates=["fecha"])
     indeci = pd.read_csv(PROCESADO / "indeci_viviendas_afectadas.csv")
+    indeci["viviendas_afectadas"] = indeci["viviendas_afectadas"].astype("Int64")   # enteros (Amazonas queda vacío)
     ruta_lluvia = PROCESADO / "lluvia_departamento_mensual.csv"   # existe solo si se corrió limpiar_piscop.py
     lluvia = pd.read_csv(ruta_lluvia, parse_dates=["fecha"]) if ruta_lluvia.exists() else None
 

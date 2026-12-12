@@ -1,4 +1,6 @@
-"""Extrae las viviendas afectadas por departamento (INDECI, marzo 2026, página 17)."""
+"""Extrae las viviendas afectadas por departamento (INDECI, marzo 2026, página 17).
+
+El gráfico trae 24 departamentos; Amazonas no aparece y queda vacío."""
 import re
 import pandas as pd
 from utilidades import RAW, PROCESADO, nombre_departamento, DEPARTAMENTOS
@@ -21,10 +23,13 @@ def main():
     suma = tabla.viviendas_afectadas.sum()
     print(f"Se leyeron {len(tabla)} departamentos; suma = {suma:,} (el PDF dice {TOTAL_PDF:,})")
 
-    # Amazonas no aparece en el texto. Lo agregamos por diferencia, MARCADO para revisarlo en el PDF.
+    # Amazonas no aparece en el gráfico del PDF. Lo dejamos VACÍO: no inventamos un valor.
+    # (Si todo el total fuera de Amazonas serían 410 viviendas, pero eso es solo una suposición.)
     faltan = set(DEPARTAMENTOS) - set(tabla.departamento)
+    tabla["viviendas_afectadas"] = tabla["viviendas_afectadas"].astype("Int64")   # permite celdas vacías
     if faltan == {"Amazonas"}:
-        tabla.loc[len(tabla)] = ["Amazonas", TOTAL_PDF - suma, "por diferencia con el total (verificar en el PDF)"]
+        tabla.loc[len(tabla)] = ["Amazonas", pd.NA,
+                                 f"no aparece en el PDF (el total publicado supera la suma en {TOTAL_PDF - suma})"]
     else:
         print("Atención: faltan", faltan)
     tabla = tabla.sort_values("departamento")
