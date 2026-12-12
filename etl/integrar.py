@@ -39,6 +39,20 @@ def main():
         lluvia_anual = lluvia.groupby(["departamento", "anio"], as_index=False).agg(
             lluvia_anual_mm=("lluvia_mm", "sum"), lluvia_max_mensual_mm=("lluvia_mm", "max")).round(1)
         tabla1 = tabla1.merge(lluvia_anual, on=["departamento", "anio"], how="left")
+    # Desempleo (INEI, solo 2022 y 2023). El INEI publica Lima Metropolitana y Callao juntos:
+    # esa fila se usa para los dos y se deja una nota.
+    desempleo = pd.read_csv(PROCESADO / "desempleo_departamento_2022_2023.csv")
+    desempleo = desempleo[desempleo["tipo"] == "departamento"]
+    lima_callao = desempleo[desempleo["unidad"] == "Lima Metropolitana y Callao"]
+    resto = desempleo[~desempleo["unidad"].isin(["Lima Metropolitana y Callao", "Lima Provincias"])]
+    desempleo = pd.concat([resto.assign(departamento=resto["unidad"]),
+                           lima_callao.assign(departamento="Lima"),
+                           lima_callao.assign(departamento="Callao")])
+    desempleo["nota_desempleo"] = desempleo["departamento"].map(
+        lambda d: "Lima Metropolitana y Callao juntos (INEI)" if d in ("Lima", "Callao") else "")
+    columnas_empleo = ["departamento", "anio", "ocupados_pct", "empleo_adecuado_pct", "subempleo_pct",
+                       "desempleo_pct", "nota_desempleo"]
+    tabla1 = tabla1.merge(desempleo[columnas_empleo], on=["departamento", "anio"], how="left")
     tabla1.to_csv(PROCESADO / "panel_departamento_anio.csv", index=False)
 
     # ---------- TABLA 2: departamento x mes (IPC + El Niño mensual), solo 2017 y 2026 ----------
