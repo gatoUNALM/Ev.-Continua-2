@@ -19,6 +19,7 @@ Al final `integrar.py` junta esos CSV en tablas listas para analizar.
 | `limpiar_ipc.py` | Busca la tabla de ciudades en los 24 informes del INEI con una expresión regular | `ipc_ciudades.csv` |
 | `limpiar_pobreza.py` | Lee 3 cuadros del anexo (págs. 232, 206, 176) | `pobreza_departamento_anual.csv` |
 | `limpiar_indeci.py` | Viviendas afectadas por departamento (pág. 17) | `indeci_viviendas_afectadas.csv` |
+| `limpiar_empleo.py` | Cuadro 5.3 del INEI (pág. 90): ocupados, empleo adecuado, subempleo y desempleo por departamento, 2022 y 2023 | `desempleo_departamento_2022_2023.csv` |
 | `limpiar_piscop.py` | Lluvia: para cada departamento promedia las celdas alrededor de su capital, mes a mes (1981-2025) | `lluvia_departamento_mensual.csv` |
 | `integrar.py` | Une todo a nivel de departamento | `panel_departamento_anio.csv`, `panel_departamento_mes_ipc.csv`, `corte_2026_departamento.csv` |
 
@@ -38,6 +39,12 @@ Al final `integrar.py` junta esos CSV en tablas listas para analizar.
 3. Áncash y San Martín tienen 2 ciudades en el IPC: se **promedian**.
 4. El Callao no tiene IPC propio (queda vacío).
 
+## Desempleo (INEI)
+- Solo hay **2022 y 2023** (el informe no trae otros años), así que en `panel_departamento_anio.csv` las demás filas quedan vacías.
+- El INEI publica **Lima Metropolitana y Callao juntos** en una sola fila. En el panel esa misma fila se usa para Lima y para Callao, y se deja una nota en la columna `nota_desempleo`. Las provincias de Lima (`Lima Provincias`) quedan solo en el CSV limpio.
+- El Cuadro 5.3 aparece dos veces en el PDF (págs. 90 y 207). Se usa el de la pág. 90, que es el de departamentos.
+- Pruebas de cordura del script: el desempleo nacional sale 4,7 (2022) y 5,4 (2023), igual que el informe.
+
 ## Lluvia (PISCOp)
 - Se lee con `engine="h5netcdf"` porque en algunas PC con Windows la librería `netCDF4` está bloqueada.
 - Las fechas se arman contando desde enero de 1981 (Z1 = 1) hasta dic 2025 (Z1 = 540).
@@ -45,5 +52,5 @@ Al final `integrar.py` junta esos CSV en tablas listas para analizar.
 - Prueba de cordura al final del script: Piura en marzo 2017 debe salir muy por encima de la mediana de los marzos.
 
 ## Pendiente
-- **Desempleo por departamento (INEI, Cuadro 5.3, 2022-2023)** y los datos del MTPE.
+- **MTPE (18 archivos `.xls`, 2004-2022):** son tablas nacionales, urbanas y rurales de contexto. No se procesaron.
 - **Verificar a ojo en el PDF** el valor de Amazonas (INDECI).
