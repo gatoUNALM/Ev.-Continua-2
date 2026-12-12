@@ -24,8 +24,10 @@ flowchart LR
 | Etapa | Carpeta | Qué hace | Responsable |
 |---|---|---|---|
 | 1. Extracción | `extraccion/` | Baja los datos de las páginas oficiales y los guarda **sin modificar** en `data/raw/`. Registra cada descarga en `data/raw/manifiesto.csv`. | Carlos Carpio Espichan |
-| 2. Limpieza e integración (ETL) | `etl/` | Convierte los datos crudos en tablas ordenadas y las integra a nivel de departamento en `data/processed/`. | Fabrizzio Torres |
-| 3. Análisis | _por definir_ | Usa las tablas de `data/processed/`. | _por definir_ |
+| 2. Limpieza e integración (ETL) | `etl/` | Convierte los datos crudos en tablas ordenadas y las integra a nivel de departamento en `data/processed/`. | Fabrizzio Torres Montesinos |
+| 3. Análisis | _por definir_ | Usa las tablas de `data/processed/` para responder la pregunta guía. | Cielo Azaldi Pinchi |
+ 
+Líder del grupo: Eduardo Suero Peqqueña.
 
 ## Estructura del repositorio
 
