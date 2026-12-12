@@ -31,7 +31,7 @@ Al final `integrar.py` junta esos CSV en tablas listas para analizar.
 - **Enero y diciembre** (tablas con 2 columnas en vez de 3): diciembre → la acumulada del año = la de 12 meses; enero → la acumulada = la mensual.
 - **Informe de dic 2025**: su txt sale con las letras separadas. Su tabla se sacó del PDF con `pdftotext -layout` y se guardó en `etl/correcciones/inei_precios_2025-12.txt`, que el script usa como plan B.
 - **Miles con espacio** ("1 232" soles): se juntan los "1" con el grupo de 3 dígitos siguiente.
-- **Amazonas en INDECI**: no está en el texto; se calcula por diferencia con el total del PDF (410) y queda marcado en la columna `origen`.
+- **Amazonas en INDECI**: no aparece en el gráfico del PDF (se revisó a ojo). Queda **vacío** y la columna `origen` lo explica. Las barras que sí aparecen suman 86.542, mientras que el total publicado es 86.952 (diferencia de 410, sin explicación en el documento).
 
 ## Decisiones (se pueden cambiar)
 1. Nivel común: **departamento** (24 + Callao).
@@ -53,4 +53,3 @@ Al final `integrar.py` junta esos CSV en tablas listas para analizar.
 
 ## Pendiente
 - **MTPE (18 archivos `.xls`, 2004-2022):** son tablas nacionales, urbanas y rurales de contexto. No se procesaron.
-- **Verificar a ojo en el PDF** el valor de Amazonas (INDECI).
