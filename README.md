@@ -1,83 +1,143 @@
-# Ev.-Continua-2
+# Impacto económico del fenómeno de El Niño en el Perú
 
-Pipeline automatizado de extracción, limpieza e integración de datos oficiales para estudiar el impacto multisectorial del **fenómeno de El Niño en las regiones del Perú**.
+**Ev.-Continua-2 | Grupo 2 | Lenguaje de Programación II | UNALM | 2026-2**
 
-Trabajo grupal (Grupo 2) del curso Lenguaje de Programación II, UNALM, 2026-2.
+## 1. Objetivo y pregunta guía
 
-- Extraccion de datos: ver [extraccion/README.md](extraccion/README.md) y [fuentes_de_datos.md](fuentes_de_datos.md)
+**Objetivo general:** Desarrollar de forma colaborativa un pipeline automatizado de extracción, integración y análisis de datos (web scraping y ETL) que cruce fuentes oficiales con el fin de anticipar, cuantificar y gestionar el impacto multisectorial del fenómeno de El Niño en las regiones del Perú.
 
-## Objetivo y pregunta guía
+**Pregunta guía:** ¿De qué manera los datos oficiales, entre otros, permiten anticipar, cuantificar y gestionar el impacto multisectorial del fenómeno de El Niño en las regiones del Perú?
 
-**Objetivo.** Desarrollar de forma colaborativa un pipeline automatizado de extracción, integración y análisis de datos (web scraping y ETL) que cruce fuentes oficiales con el fin de anticipar, cuantificar y gestionar el impacto multisectorial del fenómeno de El Niño en las regiones del Perú.
+El Grupo 2 aborda el componente económico: empleo, precios de alimentos y precios generales, economía familiar y vivienda. Se estudian cambios observados y asociaciones con variables climáticas, sin atribuir causalidad directa a El Niño.
 
-**Pregunta guía.** ¿De qué manera los datos oficiales, entre otros, permiten anticipar, cuantificar y gestionar el impacto multisectorial del fenómeno de El Niño en las regiones del Perú?
+## 2. Integrantes y responsabilidades
 
-## Cómo funciona el pipeline
+| Integrante | Responsabilidad |
+|---|---|
+| Eduardo Suero Peqqueña | Líder del grupo |
+| Carlos Carpio Espichan | Extracción de datos |
+| Fabrizzio Torres Montesinos | Limpieza e integración (ETL) |
+| Cielo Azaldi Pinchi | Análisis económico, visualización e integración del pipeline |
+
+## 3. Fuentes de datos
+
+| Fuente | Información utilizada |
+|---|---|
+| IGP y NOAA | Índices climáticos ICEN y ONI |
+| PISCOp v3.0 | Precipitaciones mensuales (1981-2025) |
+| INEI | Empleo (2022-2023), pobreza, ingresos y gastos reales (2016-2025), IPC de ciudades (2017 y 2026) |
+| BCRP | Inflación mensual de alimentos y bebidas en Lima (2010-2026) y otras series económicas |
+| INDECI | Viviendas afectadas, reporte del 17 de marzo de 2026 |
+| MTPE | Tablas laborales de contexto descargadas, no procesadas ni utilizadas en los resultados |
+
+Más información: [fuentes de datos](fuentes_de_datos.md), [extracción](extraccion/README.md) y [ETL](etl/README.md).
+
+## 4. Funcionamiento del pipeline
 
 ```mermaid
 flowchart LR
-    A[Fuentes oficiales<br/>IGP, NOAA, BCRP, INEI,<br/>MTPE, INDECI, PISCOp] -->|extraccion/| B[data/raw/<br/>datos crudos]
-    B -->|etl/| C[data/processed/<br/>tablas limpias]
-    C --> D[Análisis]
+    A[Fuentes oficiales] --> B[Extracción]
+    B --> C[Datos crudos]
+    C --> D[ETL]
+    D --> E[10 CSV procesados]
+    E --> F[Análisis económico]
+    F --> G[8 CSV de resultados]
+    G --> H[Visualización]
+    H --> I[8 gráficos PNG]
 ```
 
-| Etapa | Carpeta | Qué hace | Responsable |
-|---|---|---|---|
-| 1. Extracción | `extraccion/` | Baja los datos de las páginas oficiales y los guarda **sin modificar** en `data/raw/`. Registra cada descarga en `data/raw/manifiesto.csv`. | Carlos Carpio Espichan |
-| 2. Limpieza e integración (ETL) | `etl/` | Convierte los datos crudos en tablas ordenadas y las integra a nivel de departamento en `data/processed/`. | Fabrizzio Torres Montesinos |
-| 3. Análisis | _por definir_ | Usa las tablas de `data/processed/` para responder la pregunta guía. | Cielo Azaldi Pinchi |
- 
-Líder del grupo: Eduardo Suero Peqqueña.
+El archivo `pipeline.py` coordina los scripts de extracción, procesamiento, análisis y visualización. Las etapas se ejecutan en orden con `subprocess` y el programa se detiene si un proceso devuelve un error. La extracción puede capturar errores internamente, por lo que también se deben revisar sus mensajes y el manifiesto de descargas.
 
-## Estructura del repositorio
+## 5. Estructura del repositorio
 
-```
+```text
 .
-├── extraccion/          Scripts que descargan los datos (ver su README)
-├── etl/                 Scripts de limpieza e integración (ver su README)
+├── extraccion/          # Descarga de datos (run_all.py)
+├── etl/                 # Limpieza e integración (run_etl.py)
 ├── data/
-│   ├── raw/             Datos crudos tal como se descargaron + manifiesto.csv
-│   └── processed/       Tablas limpias e integradas (resultado del ETL)
-├── fuentes_de_datos.md  Fuentes, enlaces, limitaciones y fuentes descartadas
+│   ├── raw/             # Datos crudos y manifiesto.csv
+│   └── processed/       # 10 tablas procesadas
+├── analisis/
+│   ├── exploracion.py
+│   ├── empleo.py
+│   ├── precios.py
+│   ├── familias.py
+│   ├── vivienda.py
+│   ├── main.py
+│   ├── README.md
+│   └── resultados/      # 8 CSV de análisis
+├── visualizacion/
+│   ├── graficos.py
+│   └── figuras/         # 8 gráficos PNG
+├── pipeline.py
+├── requirements.txt
+├── fuentes_de_datos.md
 └── README.md
 ```
 
-## Cómo reproducirlo
+## 6. Instalación y ejecución
 
-```bash
-# 1. Descargar los datos crudos (si no están en data/raw/)
-pip install -r extraccion/requirements.txt
-python extraccion/run_all.py
+Desde la raíz del repositorio, en PowerShell:
 
-# 2. Limpiar e integrar
-pip install -r etl/requirements.txt
-python etl/run_etl.py
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-El archivo de lluvias `PISCOp_m.nc` (57 MB) no está en el repositorio. Se baja con `python extraccion/piscop.py` y queda en `data/raw/piscop/`.
+| Comando | Función |
+|---|---|
+| `python pipeline.py --modo completo` | Extracción, ETL, análisis y visualización |
+| `python pipeline.py --modo procesamiento` | ETL, análisis y visualización con datos crudos existentes |
+| `python pipeline.py --modo analisis` | Análisis y visualización con los CSV procesados |
+| `python analisis/exploracion.py` | Diagnóstico de calidad de las tablas |
 
-El ETL imprime pruebas de cordura al final de cada paso (por ejemplo, que el desempleo nacional salga 4,7 % en 2022 y 5,4 % en 2023, igual que el informe del INEI).
+El modo predeterminado es `analisis`. El archivo climático `PISCOp_m.nc` no se incluye en Git; se descarga con `python extraccion/piscop.py` si falta. La ejecución completa necesita acceso a internet para las descargas. El pipeline se probó correctamente con los datos disponibles y reutilizó parte de los archivos crudos; no se ha validado una descarga íntegra desde cero.
 
-## Resultados: tablas listas para analizar
+## 7. Metodología y resultados
 
-Todas están a nivel de **departamento** (24 departamentos + Callao) y se encuentran en `data/processed/`.
+Se emplearon Pandas, NumPy, SciPy, Matplotlib y Seaborn. El análisis exploratorio verificó tipos, valores faltantes, claves duplicadas, cobertura y rangos. Los módulos calculan diferencias en puntos porcentuales (pp), variaciones porcentuales, rankings, correlaciones de Spearman y una clasificación relativa por medianas.
 
-| Tabla | Filas | Contenido |
+| Eje | Pregunta | Resultado principal |
 |---|---|---|
-| `panel_departamento_anio.csv` | 250 | Por departamento y año (2016-2025): pobreza, ingreso, gasto, lluvia, desempleo (solo 2022-2023) e índices de El Niño (ICEN y ONI). |
-| `panel_departamento_mes_ipc.csv` | 576 | Por departamento y mes: variación del IPC, lluvia e índices de El Niño. Cubre dic 2016 - nov 2017 (Niño Costero) y dic 2025 - nov 2026. |
-| `corte_2026_departamento.csv` | 25 | Fotografía 2026 por departamento: pobreza 2025, IPC a 12 meses (nov 2026) y viviendas afectadas (INDECI). |
+| Empleo | ¿Dónde aumentó más el desempleo entre 2022 y 2023? | Aumentó en 24 de 25 unidades; destacan Tacna (+3,1 pp), Moquegua (+2,7 pp) y Piura (+2,5 pp). |
+| Empleo | ¿Se relacionan las anomalías de lluvia con el aumento del desempleo? | En 23 departamentos, Spearman es aproximadamente 0,0005: asociación monotónica prácticamente nula. Las anomalías de lluvia de 2023 se calcularon respecto al promedio anual de 1991-2020. |
+| Precios | ¿Dónde creció más la inflación acumulada entre enero-noviembre de 2017 y 2026? | Madre de Dios (+7,87 pp), Pasco (+7,81 pp) y Huancavelica (+7,18 pp). Se trata del IPC general de ciudades de referencia. |
+| Precios | ¿Se relacionan los índices climáticos con la inflación de alimentos en Lima? | Las correlaciones de Spearman con rezagos de 0 a 3 meses fueron débiles o casi nulas (entre -0,1916 y 0,0317). |
+| Familias | ¿Cómo cambiaron la pobreza y los ingresos reales entre 2022 y 2023? | La pobreza aumentó en 22 de 26 unidades y el ingreso real disminuyó en 19. Ucayali tuvo el mayor aumento de pobreza (+4,4 pp). |
+| Familias | ¿Dónde existe mayor vulnerabilidad económica en 2025? | Cajamarca (41 %), Loreto (40,1 %) y Puno (37,5 %) presentan las mayores tasas de pobreza. Se complementa con ingreso y gasto real mensual per cápita. |
+| Vivienda | ¿Dónde se registraron más viviendas afectadas? | 86 542 viviendas en los registros disponibles de marzo de 2026. Huancavelica (30 709) y Piura (10 803) concentran el 47,96 %. |
+| Vivienda | ¿Dónde coinciden pobreza y daños elevados? | Huancavelica, Piura, Loreto, Ayacucho, Tumbes y Puno superan o igualan ambas medianas de referencia: 24,2 % de pobreza y 1 625 viviendas. |
 
-También se guardan las tablas limpias de cada fuente por separado (`clima_mensual`, `bcrp_lima_mensual`, `ipc_ciudades`, `pobreza_departamento_anual`, `desempleo_departamento_2022_2023`, `indeci_viviendas_afectadas` y `lluvia_departamento_mensual`). El detalle de cómo se construyó cada una está en [etl/README.md](etl/README.md).
+## 8. Visualizaciones
 
-## Decisiones y limitaciones a tener en cuenta
+| Empleo | Precios |
+|---|---|
+| ![Variación del desempleo](visualizacion/figuras/01_empleo_regional.png) | ![Inflación regional](visualizacion/figuras/03_inflacion_regional.png) |
+| ![Lluvia y desempleo](visualizacion/figuras/02_empleo_lluvia.png) | ![Alimentos y clima](visualizacion/figuras/04_alimentos_clima.png) |
 
-- **Las fuentes vienen a distintos niveles** (cuadrículas de lluvia, ciudades en precios, departamentos en lo demás, solo Lima en el BCRP). Se eligió el **departamento** como nivel común.
-- **Lima** se toma como Lima Metropolitana. El INEI publica el desempleo de Lima Metropolitana y Callao juntos, y esa misma fila se usa para ambos.
-- **Lluvia:** se usa un punto de referencia por departamento (su capital), no el promedio de todo el territorio.
-- **IPC por ciudad:** solo existe para 2017 y 2026, y el Callao no tiene IPC propio. Donde un departamento tiene dos ciudades (Áncash y San Martín), se promedian.
-- **Desempleo por departamento:** solo existe para 2022 y 2023. Para otros años hay datos únicamente de Lima (BCRP) o del total del país (MTPE).
-- **Datos que faltan en la fuente:** Amazonas no aparece en el gráfico de viviendas afectadas de INDECI y queda vacío. La lluvia (PISCOp) termina en 2025.
-- Los archivos del MTPE (contexto nacional, urbano y rural) están descargados, pero **no se procesaron**.
+| Economía familiar | Vivienda |
+|---|---|
+| ![Variación de pobreza](visualizacion/figuras/05_variacion_pobreza.png) | ![Viviendas afectadas](visualizacion/figuras/07_viviendas_afectadas.png) |
+| ![Vulnerabilidad familiar](visualizacion/figuras/06_vulnerabilidad_familiar.png) | ![Prioridad regional](visualizacion/figuras/08_prioridad_regional.png) |
 
-Las fuentes y sus problemas se explican con más detalle en [fuentes_de_datos.md](fuentes_de_datos.md).
+Los resultados tabulares se guardan en `analisis/resultados/`. Para el detalle del análisis, consultar [analisis/README.md](analisis/README.md).
+
+## 9. Limitaciones
+
+- El empleo regional solo cubre 2022-2023. Lima Metropolitana y Callao se conservan como una unidad laboral y no se cruzan con la lluvia cuando las unidades son incompatibles.
+- La lluvia representa un punto de referencia por departamento (capital), no todo su territorio; no hay datos de lluvia de 2026.
+- El IPC regional representa ciudades de referencia, no exclusivamente alimentos. La serie específica de alimentos corresponde únicamente a Lima. Callao no tiene IPC propio.
+- La pobreza, los ingresos y gastos familiares se analizan con los datos disponibles hasta 2025. La brecha entre ingreso y gasto agregado no representa ahorro individual.
+- INDECI publica 86 952 viviendas afectadas, pero la suma de los registros disponibles es 86 542. Amazonas no aparece y se mantiene como dato faltante, sin asignarle la diferencia de 410. El corte es de marzo, no de todo 2026.
+- En el cruce de vivienda y pobreza, Lima representa Lima Metropolitana en la variable de pobreza; la comparabilidad territorial con los daños debe verificarse antes de interpretar ese resultado.
+- La clasificación de prioridad utiliza cantidades absolutas y medianas de la muestra; no es un índice oficial ni una tasa de riesgo. Los daños físicos no equivalen a pérdidas en soles.
+- Las correlaciones y comparaciones son descriptivas: no demuestran causalidad, no controlan todos los factores económicos y no constituyen predicciones validadas.
+
+## 10. Conclusiones
+
+El pipeline permite reunir fuentes oficiales y transformar datos dispersos en indicadores y gráficos económicos reproducibles. Las comparaciones regionales cuantifican cambios observados en empleo, inflación y condiciones familiares, mientras que los registros de vivienda permiten identificar concentraciones de daños.
+
+Para anticipar, los indicadores de pobreza e ingresos permiten reconocer vulnerabilidades previas; sin embargo, las correlaciones climáticas obtenidas fueron débiles y no justifican pronósticos por sí solas. Para gestionar, el cruce entre pobreza y viviendas afectadas permite proponer territorios de atención prioritaria, como Huancavelica y Piura, sujeto a la verificación de la cobertura y causas de los daños.
+
+En conjunto, el proyecto ofrece una herramienta de apoyo descriptivo para la toma de decisiones económicas, no una estimación causal ni un modelo predictivo del fenómeno de El Niño.

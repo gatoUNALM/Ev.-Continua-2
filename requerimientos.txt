@@ -1,0 +1,10 @@
+requests
+pdfplumber
+pandas
+numpy
+xarray
+h5netcdf
+h5py
+matplotlib
+seaborn
+scipy
