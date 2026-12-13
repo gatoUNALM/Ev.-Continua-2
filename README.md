@@ -14,10 +14,10 @@ El Grupo 2 aborda el componente económico: empleo, precios de alimentos y preci
 
 | Integrante | Responsabilidad |
 |---|---|
-| Eduardo Suero Peqqueña | Líder del grupo |
+| Eduardo Suero Peqqueña | Líder del grupo e integración del pipeline  |
 | Carlos Carpio Espichan | Extracción de datos |
 | Fabrizzio Torres Montesinos | Limpieza e integración (ETL) |
-| Cielo Azaldi Pinchi | Análisis económico, visualización e integración del pipeline |
+| Cielo Azaldi Pinchi | Análisis económico, visualización|
 
 ## 3. Fuentes de datos
 
