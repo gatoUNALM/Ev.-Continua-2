@@ -225,3 +225,9 @@ __marimo__/
 # PISCOp pesa 57 MB: se baja con python extraccion/piscop.py
 data/raw/piscop/*.nc
 *.part
+
+# Archivos temporales de diagnostico
+diagnostico*.txt
+
+# Configuracion local de VS Code
+.vscode/
